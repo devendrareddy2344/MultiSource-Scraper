@@ -19,7 +19,7 @@ DEFAULT_SOURCES = SourceConfig(
     ],
     youtube_urls=[
         # Choose reputable channels; transcripts may or may not exist (handled gracefully).
-        "https://www.youtube.com/watch?v=SaY5Gz0TIQw",  # Mayo Clinic Explains Diabetes
+        "https://www.youtube.com/watch?v=Txqe_CAD43c",  # Mayo Clinic Explains Diabetes
         "https://www.youtube.com/watch?v=LHOlPmSJn_8",  # WHO: What is antimicrobial resistance (AMR)?
     ],
     pubmed_urls=[

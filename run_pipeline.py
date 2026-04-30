@@ -39,6 +39,7 @@ def run() -> None:
                 full_text=tag_text,
             )
             src.trust_score = ts.score
+            src.trust_breakdown = ts.breakdown
             blogs.append(src.to_required_json())
         except Exception:
             # Keep pipeline running even if a source is temporarily unreachable.
@@ -71,6 +72,7 @@ def run() -> None:
                 full_text=tag_text,
             )
             src.trust_score = ts.score
+            src.trust_breakdown = ts.breakdown
             youtube.append(src.to_required_json())
         except Exception:
             youtube.append(
@@ -102,6 +104,7 @@ def run() -> None:
                 full_text=tag_text,
             )
             src.trust_score = ts.score
+            src.trust_breakdown = ts.breakdown
             pubmed.append(src.to_required_json())
         except Exception:
             pubmed.append(
@@ -128,4 +131,3 @@ def run() -> None:
 
 if __name__ == "__main__":
     run()
-

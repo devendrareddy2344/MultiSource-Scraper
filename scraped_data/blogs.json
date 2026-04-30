@@ -42,7 +42,14 @@
       "WHO is committed especially to supporting low- and middle-income countries to improve data collection and usage for policymaking, both through GLASS and by supporting nationally representative AMR prevalence surveys. Priority-setting for AMR research and product development The clinical pipeline of new antimicrobials is almost dry and there is a pipeline and access crisis for antibiotics. WHO’s latest annual review of the pre-clinical and clinical antibacterial pipelines identified 27 antibiotics in clinical development that address WHO bacterial priority pathogens, of which only 6 were classified as innovative. In addition, a lack of access to quality antimicrobials and shortages of generic off-patent antibiotics affect countries across all levels of income and development.",
       "To guide research and development into new antimicrobials, diagnostics and vaccines, and inform public health action, WHO developed the first WHO bacterial priority pathogens list in 2017 and updated this in 2023 (publication forthcoming), and published the WHO fungal priority pathogen list in 2022. To help fill the major gaps in R&D for antimicrobials, vaccines and diagnostic tools, WHO works closely with organizations such as the Global Antibiotic Research & Development Partnership (GARDP), the AMR Action Fund, and the Combating Antibiotic Resistant Bacteria Biopharmaceutical Accelerator (CARB-X). Various governments are also piloting different models to incentivize research and development of newer antimicrobials to ultimately ensure access to treatment. Greater innovation and investment are also required in epidemiological and operational research.",
       "WHO has outlined 40 priority research topics for AMR in human health and, with the Quadripartite organizations, a One Health priority research agenda for AMR. References 1. Antimicrobial Resistance Collaborators. (2022). Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. The Lancet; 399(10325): P629-655. DOI: https://doi.org/10.1016/S0140-6736(21)02724-0 2. Drug-Resistant Infections: A Threat to Our Economic future (March 2017) https://www.worldbank.org/en/topic/health/publication/drug-resistant-infections-a-threat-to-our-economic-future"
-    ]
+    ],
+    "trust_breakdown": {
+      "author": 0.9,
+      "domain": 0.95,
+      "recency": 0.4,
+      "citations": 0.0,
+      "disclaimer": 0.2
+    }
   },
   {
     "source_url": "https://www.cdc.gov/antibiotic-use/about/index.html",
@@ -68,7 +75,14 @@
       "- Do not take antibiotics prescribed for someone else. This may delay the best treatment for you, make you even sicker or cause side effects. Disposal of medicines For any expired or unused medications: - Dispose through drug take-back programs, often located within community pharmacies. - Place in a plastic bag with dirt, kitty litter or used coffee grounds and throw away in the household trash. Talk to a pharmacist about safely discarding leftover medicines. See helpful tips on how to safely throw away unused medications. Talk to a healthcare provider about side effects of antibiotics If a healthcare professional determines that you need antibiotics, the benefits usually outweigh the risks of side effects and antimicrobial resistance.",
       "Common side effects of antibiotics range from minor to very severe health problems and can include: - Rash - Dizziness - Nausea - Diarrhea - Yeast infections More serious side effects can include: - C. diff infection, which causes diarrhea that can lead to severe colon damage and deaths. - Severe and life-threatening allergic reactions - Antimicrobial-resistant infections Call a healthcare professional if you or your child develop any side effects while taking an antibiotic. Stay healthy and keep others healthy - Clean your hands by washing with soap and water for at least 20 seconds or using a hand sanitizer that contains at least 60% alcohol. - Cover your mouth and nose with a tissue when coughing or sneezing. - Stay home when you're sick. - Avoid touching your eyes, nose, and mouth with unwashed hands.",
       "- Avoid close contact with people who have colds or other upper respiratory infections. - Get recommended vaccines, such as the flu vaccine."
-    ]
+    ],
+    "trust_breakdown": {
+      "author": 0.9,
+      "domain": 0.95,
+      "recency": 0.5818143341315671,
+      "citations": 0.0,
+      "disclaimer": 0.2
+    }
   },
   {
     "source_url": "https://www.nhs.uk/conditions/diabetes/",
@@ -93,6 +107,13 @@
       "Insulin helps your body use glucose (sugar) for energy. Without it, the level of glucose in your blood becomes too high. It's not possible to prevent type 1 diabetes because it's usually caused by a problem with your immune system (autoimmune condition). You may be more likely to get type 2 or gestational diabetes because of your weight, age, ethnicity, or if other people in your family have it. You can sometimes reduce your risk of getting type 2 and gestational diabetes by making lifestyle changes such as: - eating a balanced diet - exercising regularly - maintaining a healthy weight Pre-diabetes (non-diabetic hyperglycaemia) Some people have blood glucose (sugar) levels above the normal range but not high enough to be diagnosed as having diabetes. This is known as pre-diabetes or non-diabetic hyperglycaemia.",
       "People with pre-diabetes are at greater risk of developing type 2 diabetes, but the risk can be reduced through lifestyle changes. If you have pre-diabetes, you may be eligible for the NHS Diabetes Prevention Programme. This helps people make lifestyle changes and has been shown to help prevent type 2 diabetes. Treatment for diabetes The treatment you'll have depends on the type of diabetes you have. You'll be treated by a specialist diabetes team in hospital or at your GP surgery. Type 1 diabetes treatment includes taking a medicine called insulin for the rest of your life, and regularly checking your blood glucose (sugar) levels. Type 2 diabetes treatment and gestational diabetes treatment includes lifestyle changes such as eating healthily, exercising and trying to lose weight, and sometimes medicines, such as metformin or insulin.",
       "Long-term complications of diabetes Having diabetes can increase your chance of getting other health problems, including: - heart attack and stroke - kidney problems - nerve damage and foot problems – diabetes can cause damage to nerves (peripheral neuropathy) - sight problems – adults and children aged 12 or over will be offered diabetic eye screening every 1 to 2 years - gum disease Complications can develop over time and are linked to high blood glucose (sugar) levels. Managing your blood glucose well and keeping to your agreed target level can lower your chances of getting complications."
-    ]
+    ],
+    "trust_breakdown": {
+      "author": 0.9,
+      "domain": 0.92,
+      "recency": 0.5507588345965808,
+      "citations": 0.0,
+      "disclaimer": 0.2
+    }
   }
 ]

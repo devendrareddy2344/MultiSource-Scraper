@@ -114,6 +114,7 @@ class TrustScoreInputs:
 class TrustScoreOutput:
     score: float
     inputs: TrustScoreInputs
+    breakdown: dict[str, float]
     notes: list[str]
 
 
@@ -183,6 +184,12 @@ def compute_trust_score(
             recency=float(_clamp01(recency)),
             medical_disclaimer_presence=float(_clamp01(disclaimer)),
         ),
+        breakdown={
+            "author": float(_clamp01(author_cred)),
+            "domain": float(_clamp01(domain_auth)),
+            "recency": float(_clamp01(recency)),
+            "citations": float(_clamp01(citation_score)),
+            "disclaimer": float(_clamp01(disclaimer)),
+        },
         notes=notes,
     )
-

@@ -21,7 +21,14 @@
       "Mayo Clinic Explains Diabetes Learning about type 1 diabetes can be intimidating. Let our experts walk you through the facts, the questions, and the answers to help you better understand this condition. For more reading visit: https://mayocl.in/3HqQjFj. When it comes to your health, Mayo Clinic believes credible and clear information is paramount. There’s a lot to learn about diabetes. We’re here to help. 0:00 Introduction 0:26 What is diabetes? 1:15 Who gets diabetes? / Risk factors 2:54 Symptoms of diabetes 3:35 How is diabetes diagnosed? 4:23 Treatment options 6:10 Coping methods/ What now? 6:33 Ending Still have questions about diabetes? That’s okay. - https://www.youtube.com/watch?v=CwxStExoyGA",
       "More videos on diabetes Q&A on managing type 1 diabetes in kids - https://bit.ly/3tGeE45 Mayo Clinic Q&A: Pancreas transplant can be a cure for diabetes - https://bit.ly/3QCCNTh Managing Diabetes and the Treatment Option of Pancreas Transplant Webinar - https://bit.ly/3b9AmHy",
       "Visit Mayo Clinic: https://mayocl.in/3NWgxBO Like Mayo Clinic on Facebook: https://www.facebook.com/MayoClinic Follow Mayo Clinic on Instagram: https://www.instagram.com/mayoclinic/ Follow Mayo Clinic on Twitter: https://twitter.com/MayoClinic"
-    ]
+    ],
+    "trust_breakdown": {
+      "author": 0.9,
+      "domain": 0.55,
+      "recency": 0.18706020193607978,
+      "citations": 0.7768698398515702,
+      "disclaimer": 0.2
+    }
   },
   {
     "source_url": "https://www.youtube.com/watch?v=LHOlPmSJn_8",
@@ -43,6 +50,13 @@
     "trust_score": 0.30233238763078085,
     "content_chunks": [
       "WHO: What is antimicrobial resistance (AMR)? Dr Marie-Paule Kieny, Assistant Director-General for Health Systems and Innovation, and Dr Keiji Fukuda, Special Representative for Antimicrobial Resistance, talk about antimicrobial resistance (AMR)—what it is, why you should be concerned, and what you can do about it. AMR happens when microorganisms—including bacteria, fungi, viruses, and parasites—change when they are exposed to antimicrobial drugs such as antibiotics, antifungals, antivirals, antimalarials, and anthelmintics. Microorganisms that develop antimicrobial resistance are sometimes referred to as “superbugs”. As a result of misuse of antimicrobial medicines, AMR is increasing and medicines are becoming ineffective. We all have a role to play in tackling AMR. For more information: www.who.int/antimicrobial-resistance"
-    ]
+    ],
+    "trust_breakdown": {
+      "author": 0.9,
+      "domain": 0.55,
+      "recency": 0.010549250871872402,
+      "citations": 0.0,
+      "disclaimer": 0.2
+    }
   }
 ]

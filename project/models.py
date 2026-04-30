@@ -18,6 +18,7 @@ class ScrapedSource(BaseModel):
     region: str | None = None
     topic_tags: list[str] = Field(default_factory=list)
     trust_score: float | None = None
+    trust_breakdown: dict[str, float] = Field(default_factory=dict)
     content_chunks: list[str] = Field(default_factory=list)
 
     # Helpful extra fields (kept out of the required schema unless you choose to persist them)
@@ -26,7 +27,7 @@ class ScrapedSource(BaseModel):
     raw_metadata: dict[str, Any] = Field(default_factory=dict)
 
     def to_required_json(self) -> dict[str, Any]:
-        return {
+        out: dict[str, Any] = {
             "source_url": self.source_url,
             "source_type": self.source_type,
             "author": self.author or "",
@@ -37,4 +38,6 @@ class ScrapedSource(BaseModel):
             "trust_score": self.trust_score if self.trust_score is not None else "",
             "content_chunks": self.content_chunks,
         }
-
+        if self.trust_breakdown:
+            out["trust_breakdown"] = self.trust_breakdown
+        return out

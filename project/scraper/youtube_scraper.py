@@ -148,7 +148,7 @@ def _fetch_metadata(url: str) -> dict:
         raise TimeoutError("yt-dlp metadata fetch timed out") from e
 
 
-def _fetch_transcript(vid: str) -> list[dict]:
+def _fetch_transcript(vid: str) -> tuple[list[dict], str | None]:
     """
     Transcript fetch can hang in restricted networks; we enforce a hard timeout
     by using a subprocess call.
@@ -157,16 +157,35 @@ def _fetch_transcript(vid: str) -> list[dict]:
         "import json\n"
         "from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled\n"
         "vid=%r\n"
+        "lang=None\n"
+        "t=[]\n"
         "try:\n"
-        "  t=YouTubeTranscriptApi.get_transcript(vid,languages=['en'])\n"
-        "except Exception:\n"
+        "  lst=YouTubeTranscriptApi.list_transcripts(vid)\n"
+        "  # Prefer English if available, otherwise pick the first manually created transcript,\n"
+        "  # otherwise fall back to the first generated transcript.\n"
+        "  tr=None\n"
         "  try:\n"
-        "    t=YouTubeTranscriptApi.get_transcript(vid)\n"
-        "  except TranscriptsDisabled:\n"
-        "    t=[]\n"
+        "    tr=lst.find_transcript(['en'])\n"
         "  except Exception:\n"
-        "    t=[]\n"
-        "print(json.dumps(t))\n"
+        "    tr=None\n"
+        "  if tr is None:\n"
+        "    try:\n"
+        "      tr=next(iter(lst._manually_created_transcripts.values()))\n"
+        "    except Exception:\n"
+        "      tr=None\n"
+        "  if tr is None:\n"
+        "    try:\n"
+        "      tr=next(iter(lst._generated_transcripts.values()))\n"
+        "    except Exception:\n"
+        "      tr=None\n"
+        "  if tr is not None:\n"
+        "    lang=getattr(tr, 'language_code', None)\n"
+        "    t=tr.fetch()\n"
+        "except TranscriptsDisabled:\n"
+        "  t=[]\n"
+        "except Exception:\n"
+        "  t=[]\n"
+        "print(json.dumps({'language': lang, 'entries': t}))\n"
     ) % vid
     try:
         cp = subprocess.run(
@@ -177,10 +196,15 @@ def _fetch_transcript(vid: str) -> list[dict]:
             check=False,
         )
         if cp.returncode != 0:
-            return []
-        return json.loads(cp.stdout or "[]")
+            return [], None
+        payload = json.loads(cp.stdout or "{}")
+        if isinstance(payload, dict):
+            entries = payload.get("entries") if isinstance(payload.get("entries"), list) else []
+            lang = payload.get("language") if isinstance(payload.get("language"), str) else None
+            return entries, lang
+        return [], None
     except subprocess.TimeoutExpired:
-        return []
+        return [], None
 
 
 def scrape_youtube(url: str) -> tuple[ScrapedSource, str]:
@@ -218,12 +242,12 @@ def scrape_youtube(url: str) -> tuple[ScrapedSource, str]:
         elif html_err and meta_err:
             meta_err = f"{meta_err} | {html_err}"
 
-    transcript_entries = _fetch_transcript(vid) if vid else []
+    transcript_entries, transcript_lang = _fetch_transcript(vid) if vid else ([], None)
     transcript_text = " ".join([e.get("text", "").replace("\n", " ").strip() for e in transcript_entries]).strip()
 
     # Build a "full text" signal for language + scoring/tagging.
     combined_text = "\n\n".join([x for x in [title, description, transcript_text] if x]).strip()
-    language = detect_language(combined_text, fallback=None)
+    language = transcript_lang or detect_language(combined_text, fallback=None)
     region = infer_region_from_url(url)
     if not region and channel:
         c = str(channel).lower()
@@ -245,6 +269,7 @@ def scrape_youtube(url: str) -> tuple[ScrapedSource, str]:
         description=description,
         raw_metadata={
             "video_id": vid,
+            "transcript_language": transcript_lang,
             "view_count": meta.get("view_count"),
             "like_count": meta.get("like_count"),
             "duration": meta.get("duration"),
@@ -254,4 +279,3 @@ def scrape_youtube(url: str) -> tuple[ScrapedSource, str]:
         content_chunks=[],  # filled later
     )
     return src, combined_text
-
