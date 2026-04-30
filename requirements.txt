@@ -1,0 +1,12 @@
+requests>=2.32.0
+beautifulsoup4>=4.12.3
+lxml>=5.2.2
+readability-lxml>=0.8.1
+trafilatura>=1.9.0
+tldextract>=5.1.2
+python-dateutil>=2.9.0.post0
+langdetect>=1.0.9
+yake>=0.4.8
+youtube-transcript-api>=0.6.2
+yt-dlp>=2025.1.15
+pydantic>=2.8.2
